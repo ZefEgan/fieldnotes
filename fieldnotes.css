@@ -1,0 +1,1136 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --surface-translucent: rgba(255, 255, 255, 0.92);
+  --text: #505050;
+  --heading: #333333;
+  --muted: #999999;
+  --border: #cccccc;
+  --pagination-bg: #e0e0e0;
+  --link: #658493;
+  --accent: #b5ddeb;
+  --max-width: 768px;
+  --film-stock: #111315;
+  --film-septum: #1c2024;
+  --sprocket: #ffffff;
+  --frame-num: #9aa7b2;
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg: #0a131c;
+  --surface: #12202e;
+  --surface-translucent: rgba(10, 19, 28, 0.90);
+  --text: #e3eef6;
+  --heading: #f0f7fc;
+  --muted: #93abc0;
+  --border: #203447;
+  --pagination-bg: #18293a;
+  --link: #b5ddeb;
+  --accent: #7ca89d;
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --film-stock: #e3eef6;
+  --film-septum: #b9cedd;
+  --sprocket: #0a131c;
+  --frame-num: #2b4154;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "EB Garamond", serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.72;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.5s ease, border-color 0.5s ease;
+}
+
+a:hover {
+  border-bottom-color: var(--link);
+}
+
+/* Editorial site bar modeled after zefegan.com */
+header.site-header {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--heading);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
+  border-bottom: none;
+}
+
+.brand:hover {
+  border-bottom: none;
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+.brand-role {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+nav.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  font-size: 1rem;
+}
+
+nav.site-nav a {
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.1rem;
+}
+
+nav.site-nav a:hover,
+nav.site-nav a[aria-current="page"] {
+  color: var(--link);
+  border-bottom-color: var(--link);
+}
+
+/* Sun / Moon theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--pagination-bg);
+  border-color: var(--link);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+h1, h2, h3 {
+  color: var(--heading);
+  font-weight: 400;
+  line-height: 1.24;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  margin-bottom: 0.55rem;
+}
+
+h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* Unconstrained main so full-screen scenes run edge-to-edge */
+main {
+  width: 100%;
+}
+
+/* =========================================
+   1. Full-Screen Scrollytelling Scene
+   ========================================= */
+.story-section {
+  position: relative;
+  width: 100%;
+}
+
+.story-bg {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+  background-color: #1c242b;
+}
+
+.story-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.story-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 19, 28, 0.22);
+  pointer-events: none;
+}
+
+.story-caption {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.5rem;
+  z-index: 2;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #f0f7fc;
+  background: rgba(10, 19, 28, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 0.25rem 0.7rem;
+  border-radius: 3px;
+}
+
+.story-steps {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+  padding: 35vh 1.5rem 45vh;
+  display: flex;
+  flex-direction: column;
+  gap: 55vh;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.step-box {
+  max-width: 480px;
+  width: 100%;
+  padding: 1.75rem 2rem;
+  background: var(--surface-translucent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: var(--card-shadow);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease, background 0.5s ease, border-color 0.5s ease;
+}
+
+.step-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.step-box.align-left {
+  align-self: flex-start;
+}
+
+.step-box.align-right {
+  align-self: flex-end;
+}
+
+.step-box.align-center {
+  align-self: center;
+}
+
+.step-label {
+  display: block;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.step-box p {
+  margin: 0 0 1rem;
+}
+
+.step-box p:last-child {
+  margin-bottom: 0;
+}
+
+.step-box code {
+  font-family: "EB Garamond", serif;
+  font-size: 0.96em;
+  background: var(--pagination-bg);
+  padding: 0.05rem 0.32rem;
+  border-radius: 2px;
+}
+
+/* =========================================
+   2. Side-by-Side Sticky Rows (768px)
+   ========================================= */
+.story-row {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.5rem;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+}
+
+.story-row--reverse {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.story-row--reverse .story-media {
+  order: -1;
+}
+
+.story-step {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+.story-text p {
+  margin: 0 0 1.25rem;
+}
+
+.story-text p:last-child {
+  margin-bottom: 0;
+}
+
+.story-text code {
+  font-family: "EB Garamond", serif;
+  font-size: 0.98em;
+  background: var(--surface);
+  padding: 0.08rem 0.35rem;
+  border-radius: 2px;
+}
+
+.story-media {
+  margin: 0;
+  position: sticky;
+  top: 2rem;
+}
+
+.story-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: opacity 0.25s ease;
+}
+
+.story-media img:hover {
+  opacity: 0.92;
+}
+
+.story-media figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* =========================================
+   3. Text-Only Section (matching 768px margins)
+   ========================================= */
+.story-prose {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.story-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.story-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.story-prose code {
+  font-family: "EB Garamond", serif;
+  font-size: 0.98em;
+  background: var(--surface);
+  padding: 0.08rem 0.35rem;
+  border-radius: 2px;
+}
+
+/* =========================================
+   4. Split Map Section (2/3 Map, 1/3 Text)
+   ========================================= */
+.story-map-split {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+}
+
+.story-map-split--reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+.story-map-split--reverse .story-map-pane {
+  order: 2;
+}
+
+.story-map-split--reverse .story-map-text {
+  order: 1;
+}
+
+.story-map-pane {
+  position: sticky;
+  top: 2rem;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.map-container iframe {
+  display: block;
+  width: 100%;
+  height: min(76vh, 680px);
+  border: none;
+  border-radius: 8px;
+}
+
+.map-lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.85rem;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.map-lock-overlay:hover {
+  background: rgba(10, 19, 28, 0.08);
+}
+
+.map-lock-badge {
+  font-family: "EB Garamond", serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #f0f7fc;
+  background: rgba(10, 19, 28, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 0.28rem 0.75rem;
+  border-radius: 3px;
+  border: 1px solid rgba(240, 247, 252, 0.22);
+  pointer-events: none;
+}
+
+.map-container.is-active .map-lock-overlay {
+  display: none;
+}
+
+.map-lock-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  display: none;
+  font-family: "EB Garamond", serif;
+  font-size: 0.9rem;
+  color: #f0f7fc;
+  background: rgba(10, 19, 28, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(240, 247, 252, 0.28);
+  border-radius: 3px;
+  padding: 0.22rem 0.65rem;
+  cursor: pointer;
+}
+
+.map-lock-btn:hover {
+  background: rgba(10, 19, 28, 0.92);
+}
+
+.map-container.is-active .map-lock-btn {
+  display: inline-block;
+}
+
+.story-map-caption {
+  margin-top: 0.65rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.story-map-text p {
+  margin: 0 0 1.25rem;
+}
+
+.story-map-text p:last-child {
+  margin-bottom: 0;
+}
+
+.story-map-text code {
+  font-family: "EB Garamond", serif;
+  font-size: 0.98em;
+  background: var(--surface);
+  padding: 0.08rem 0.35rem;
+  border-radius: 2px;
+}
+
+/* =========================================
+   5. Fieldnotes Film Strip Gallery
+   ========================================= */
+.story-filmstrip {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filmstrip-header {
+  max-width: var(--max-width);
+  margin-bottom: 1.5rem;
+}
+
+.filmstrip-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.filmstrip-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filmstrip-track {
+  display: flex;
+  gap: 1.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding: 0.25rem 0.15rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  flex: 1 1 auto;
+}
+
+.filmstrip-track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.filmstrip-track::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.filmstrip-track::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.filmstrip-item {
+  flex: 0 0 clamp(260px, 34vw, 390px);
+  margin: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, background 0.5s ease;
+}
+
+.filmstrip-item:hover {
+  border-color: var(--link);
+}
+
+.filmstrip-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: opacity 0.25s ease;
+}
+
+.filmstrip-item img:hover {
+  opacity: 0.92;
+}
+
+.filmstrip-item figcaption {
+  padding: 0.75rem 0.95rem 0.85rem;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.filmstrip-nav {
+  flex: 0 0 auto;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--heading);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: "EB Garamond", serif;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.filmstrip-nav:hover {
+  background: var(--pagination-bg);
+  border-color: var(--link);
+}
+
+/* =========================================
+   8. 35mm Film Strip with Negative Borders
+   ========================================= */
+.story-filmstrip-negative {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filmstrip-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filmstrip-top h2 {
+  margin: 0;
+  font-weight: 400;
+  color: var(--heading);
+}
+
+.filmstrip-controls {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.filmstrip-btn {
+  width: 2.15rem;
+  height: 2.15rem;
+  border: none;
+  background: var(--surface);
+  color: var(--heading);
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.filmstrip-btn:hover {
+  color: var(--link);
+}
+
+.film-ribbon {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  background: var(--film-stock);
+  padding: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.film-frame {
+  flex: 0 0 clamp(340px, 38vw, 460px);
+  max-width: clamp(340px, 38vw, 460px);
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: var(--film-stock);
+  border-right: 1px solid var(--film-septum);
+  cursor: zoom-in;
+}
+
+.film-frame:last-child {
+  border-right: none;
+}
+
+.sprocket-bar {
+  height: 11px;
+  padding: 0 7px;
+  flex: 0 0 auto;
+  background:
+    repeating-linear-gradient(
+      to right,
+      var(--sprocket) 0 7px,
+      transparent 7px 16px
+    );
+  background-origin: content-box;
+  background-clip: content-box;
+  opacity: 0.94;
+}
+
+.film-frame-body {
+  padding: 4px 7px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.film-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--frame-num);
+  line-height: 1.1;
+}
+
+.film-gate {
+  position: relative;
+  padding: 3px;
+  background: var(--film-stock);
+  border-radius: 3px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+}
+
+.film-gate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--film-stock);
+  border-radius: 2px;
+  font-size: 0;
+  color: transparent;
+}
+
+.film-gate.is-broken img {
+  opacity: 0;
+}
+
+.film-gate.is-broken::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0%, transparent 70%),
+    var(--film-septum);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.film-gate::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 3.5px solid var(--film-stock);
+  border-radius: 3px;
+  filter: url(#rough-edge);
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: inset 0 0 4px 1px rgba(0, 0, 0, 0.45);
+}
+
+.film-frame figcaption {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #d6e0e9;
+  line-height: 1.35;
+  padding: 0 2px;
+}
+
+[data-theme="dark"] .story-filmstrip-negative .film-gate {
+  background: var(--film-stock);
+}
+
+[data-theme="dark"] .story-filmstrip-negative .film-gate::before {
+  border-color: var(--film-stock);
+  box-shadow: inset 0 0 4px 1px rgba(10, 19, 28, 0.35);
+}
+
+[data-theme="dark"] .story-filmstrip-negative .film-gate::after {
+  box-shadow: inset 0 0 4px 1px rgba(10, 19, 28, 0.25);
+}
+
+[data-theme="dark"] .story-filmstrip-negative .film-frame figcaption {
+  color: #1a2a38;
+}
+
+/* =========================================
+   9. Borderless Uniform-Height Horizontal Gallery
+   ========================================= */
+.story-gallery-clean {
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: clip;
+}
+
+.gallery-clean-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.gallery-clean-top h2 {
+  margin: 0;
+  font-weight: 400;
+  color: var(--heading);
+}
+
+.gallery-clean-track {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding: 0 0 0.75rem;
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.gallery-clean-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery-clean-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gallery-clean-track::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.gallery-clean-item {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  scroll-snap-align: start;
+  background: var(--bg);
+  border: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.gallery-clean-item img {
+  display: block;
+  height: clamp(240px, 42vh, 420px);
+  width: auto;
+  max-width: none;
+  border: none;
+  border-radius: 0;
+  cursor: zoom-in;
+  transition: opacity 0.25s ease;
+}
+
+.gallery-clean-item img:hover {
+  opacity: 0.92;
+}
+
+.gallery-clean-item figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gallery-clean-item.is-empty,
+.gallery-clean-item:has(img[src=""]),
+.gallery-clean-item:has(img:not([src])) {
+  display: none;
+}
+
+/* Remove trailing border right before footer */
+main > section:last-child {
+  border-bottom: none;
+}
+
+/* =========================================
+   Full-Screen Lightbox Overlay
+   ========================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: rgba(10, 19, 28, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  cursor: zoom-out;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-img {
+  max-width: min(94vw, 1280px);
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  cursor: default;
+}
+
+.lightbox-caption {
+  margin-top: 1rem;
+  max-width: 72ch;
+  text-align: center;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: #e3eef6;
+  line-height: 1.5;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0f7fc;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  font-family: "EB Garamond", serif;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--link);
+  border-bottom: 1px solid transparent;
+}
+
+footer a:hover {
+  border-bottom-color: var(--link);
+}
+
+@media (max-width: 768px) {
+  .story-steps {
+    padding: 30vh 1rem 40vh;
+    gap: 45vh;
+  }
+
+  .step-box,
+  .step-box.align-left,
+  .step-box.align-right,
+  .step-box.align-center {
+    align-self: center;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .story-caption {
+    left: 1rem;
+    right: auto;
+    bottom: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+
+  .story-row,
+  .story-row--reverse {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .story-media,
+  .story-row--reverse .story-media {
+    position: static;
+    order: -1;
+  }
+
+  .story-prose {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .story-map-split,
+  .story-map-split--reverse {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .story-map-split--reverse .story-map-pane,
+  .story-map-split--reverse .story-map-text {
+    order: initial;
+  }
+
+  .story-map-pane {
+    position: static;
+  }
+
+  .map-container iframe {
+    height: 420px;
+  }
+
+  .filmstrip-shell {
+    gap: 0.4rem;
+  }
+
+  .filmstrip-nav {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.15rem;
+  }
+
+  .filmstrip-item {
+    flex: 0 0 78vw;
+  }
+
+  .gallery-clean-item img {
+    height: clamp(190px, 34vh, 280px);
+  }
+
+  .lightbox {
+    padding: 1.5rem 1rem;
+  }
+}
